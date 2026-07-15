@@ -1,6 +1,6 @@
 # Azure SRE Agent — Scenario Battery
 
-This document presents a collection of scenario ideas for Azure SRE Agent, organized by Azure Landing Zone design areas. Each scenario includes a sample prompt to illustrate the expected interaction pattern, but actual prompts may need to be adjusted based on the specific SRE Agent implementation and environment.
+This document presents a collection of **AIOps scenario ideas sourced directly from Azure enterprise customers**, organized by Azure Landing Zone design areas. Each scenario includes a sample prompt to illustrate the expected interaction pattern, but actual prompts may need to be adjusted based on the specific SRE Agent implementation and environment.
 
 The scenarios are classified by execution mode (Scheduled, On-demand, Event-driven, Hybrid) and estimated time savings.
 
