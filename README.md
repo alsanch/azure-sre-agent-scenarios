@@ -7,7 +7,128 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 > **Note:** Not all scenarios have been validated or tested against Azure SRE Agent capabilities.
 
 ---
+## TOP SCENARIOS — QUICK WINS WITH HIGHEST IMPACT
 
+> The following scenarios consistently deliver the most immediate and visible value across Azure enterprise customers. They are listed here as a curated starting point — each scenario also appears in its full Landing Zone category below.
+
+<details>
+<summary>Cost anomaly detection</summary>
+
+| | |
+|---|---|
+| **Description** | Continuously monitors spending patterns to detect unusual spikes or drops that may indicate misconfigurations, runaway resources, or billing errors. |
+| **Sample Prompt** | "Analyze the cost data for the last 7 days across all subscriptions. Identify any resource or service where daily cost deviates more than 20% from the 30-day rolling average. Provide the resource ID, cost delta, and likely root cause." |
+| **Time Saved** | High |
+| **Mode** | Hybrid |
+| **Frequency** | Daily + event >20% spike |
+
+</details>
+
+<details>
+<summary>Underutilized resources detection</summary>
+
+| | |
+|---|---|
+| **Description** | Finds resources consuming budget but delivering minimal value based on utilization metrics. |
+| **Sample Prompt** | "Scan all VMs, App Services, SQL Databases, and Redis Caches across subscriptions. Flag resources where average CPU < 5%, average connections < 10, or average requests < 100/hour over the last 7 days. Show monthly cost of each underutilized resource." |
+| **Time Saved** | High |
+| **Mode** | Scheduled |
+| **Frequency** | Weekly |
+
+</details>
+
+<details>
+<summary>Orphaned resources & cost impact analysis</summary>
+
+| | |
+|---|---|
+| **Description** | Finds all types of orphaned resources — unattached disks, unused public IPs, orphaned NICs, empty NSGs, idle Load Balancers, zombie snapshots, unused App Gateways/Front Door backends, and empty App Service Plans — in a single consolidated scan. |
+| **Sample Prompt** | "Query all subscriptions for orphaned resources: (1) managed disks not attached to any VM, (2) public IPs not associated with any resource, (3) NICs not attached to a VM, (4) NSGs not associated with any subnet or NIC, (5) Load Balancers with 0 healthy backend instances or 0 bytes processed in 7 days, (6) disk snapshots older than 90 days whose source disk no longer exists, (7) App Gateway/Front Door backend pools with 0 requests in 14 days, (8) App Service Plans hosting 0 apps or only stopped apps. For each, show resource name, type, RG, age, and monthly cost. Summarize total waste." |
+| **Time Saved** | High |
+| **Mode** | Scheduled |
+| **Frequency** | Daily |
+
+</details>
+
+<details>
+<summary>RBAC redundancy & over-privilege assessment</summary>
+
+| | |
+|---|---|
+| **Description** | Analyzes all role assignments across scopes to detect redundancies (e.g., same identity assigned Contributor at both subscription and child resource group level) and over-privileged assignments where a narrower role would suffice. Helps reduce attack surface and simplify access governance. |
+| **Sample Prompt** | "Analyze all RBAC role assignments across subscriptions. Identify: (1) redundant assignments — same principal with the same or higher role at a parent scope making child-scope assignments unnecessary, (2) principals with Owner or Contributor that could operate with a narrower built-in role based on their Activity Log operations in the last 30 days, (3) multiple role assignments to the same principal at the same scope that could be consolidated. For each finding, show principal name, type, assigned roles, scopes, and recommended action." |
+| **Time Saved** | High |
+| **Mode** | Scheduled |
+| **Frequency** | Weekly |
+
+</details>
+
+<details>
+<summary>Stale RBAC assignments</summary>
+
+| | |
+|---|---|
+| **Description** | Finds role assignments granted to principals that no longer exist or haven't signed in, reducing attack surface. |
+| **Sample Prompt** | "List all role assignments where: (1) the principal object no longer exists in Entra ID (orphaned SIDs), (2) the user principal hasn't signed in for > 90 days, (3) the service principal has no recent activity. Show assignment scope, role, principal display name/ID, and last sign-in date. Recommend removal." |
+| **Time Saved** | High |
+| **Mode** | Scheduled |
+| **Frequency** | Weekly |
+
+</details>
+
+<details>
+<summary>Service Health incidents & resource impact</summary>
+
+| | |
+|---|---|
+| **Description** | Detects Azure platform incidents and maps them to specific customer resources to quantify blast radius during outages. |
+| **Sample Prompt** | "Check Azure Service Health for any active incidents affecting resources in my subscriptions. Show incident title, affected services, impacted regions, status, and list my specific resources in those regions. For each impacted resource, show current health status and dependent workloads affected. Suggest mitigation actions if available." |
+| **Time Saved** | High |
+| **Mode** | Event-driven |
+| **Frequency** | On new incident |
+
+</details>
+
+<details>
+<summary>Planned maintenance awareness</summary>
+
+| | |
+|---|---|
+| **Description** | Proactively surfaces upcoming Azure maintenance events to plan workload failovers. |
+| **Sample Prompt** | "List all planned maintenance events from Azure Service Health for the next 7 days affecting my subscriptions. Show event name, affected service, scheduled window, impacted region, and my resources in that region." |
+| **Time Saved** | Low |
+| **Mode** | Scheduled |
+| **Frequency** | Daily |
+
+</details>
+
+<details>
+<summary>Alert fatigue analysis</summary>
+
+| | |
+|---|---|
+| **Description** | Identifies noisy, low-value alerts that contribute to alert fatigue and reduce team responsiveness. |
+| **Sample Prompt** | "Analyze all alert rules that fired in the last 30 days. Identify: (1) alerts that fired > 50 times, (2) alerts that auto-resolved within 5 minutes > 80% of the time, (3) alerts where no action was taken (no comments, no state change). Recommend suppression, threshold adjustment, or consolidation." |
+| **Time Saved** | High |
+| **Mode** | Scheduled |
+| **Frequency** | Weekly |
+
+</details>
+
+<details>
+<summary>Azure Policy assignment assessment</summary>
+
+| | |
+|---|---|
+| **Description** | Performs a global assessment of all Azure Policy assignments across the management group hierarchy to detect redundancies (same policy assigned at parent and child scope), conflicts (contradictory effects on the same resource type), and shadow assignments (overridden by a higher-scope exemption or a conflicting deny). Provides a clean-sheet view of the effective policy posture. |
+| **Sample Prompt** | "List all Azure Policy assignments across the full management group hierarchy. Analyze for: (1) redundant assignments — same policy definition assigned at both a management group and a child subscription/RG, (2) conflicting assignments — policies with contradictory effects (e.g., one enforces 'deny' on a resource type while another applies 'deployIfNotExists' for the same), (3) orphaned assignments referencing deleted or deprecated policy definitions, (4) assignments with parameters that override or negate the intended effect. For each finding, show policy name, assignment scope, effect, and recommended action (remove, consolidate, or fix). Summarize total assignments, redundancies found, and conflicts detected." |
+| **Time Saved** | High |
+| **Mode** | Scheduled |
+| **Frequency** | Monthly |
+
+</details>
+
+---
 ## AZURE BILLING AND ACTIVE DIRECTORY TENANT
 
 <details>
@@ -180,7 +301,7 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 </details>
 
 <details>
-<summary>Orphaned resources detection</summary>
+<summary>Orphaned resources & cost impact analysis</summary>
 
 | | |
 |---|---|
