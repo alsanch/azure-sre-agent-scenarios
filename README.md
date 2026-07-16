@@ -7,7 +7,7 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 > **Note:** Not all scenarios have been validated or tested against Azure SRE Agent capabilities.
 
 ---
-## TOP SCENARIOS — QUICK WINS WITH HIGHEST IMPACT
+## TOP 10 SCENARIOS — QUICK WINS WITH HIGHEST IMPACT
 
 > The following scenarios consistently deliver the most immediate and visible value across Azure enterprise customers. They are listed here as a curated starting point — each scenario also appears in its full Landing Zone category below.
 
