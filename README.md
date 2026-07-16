@@ -210,19 +210,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 </details>
 
 <details>
-<summary>Consumption forecast at subscription level</summary>
-
-| | |
-|---|---|
-| **Description** | Projects future Azure spending based on historical trends to enable budget planning and early warning of overruns. |
-| **Sample Prompt** | "Generate a cost consumption forecast for the next 3 months at subscription level. Compare the projected spend against our current budget and alert if forecast exceeds budget by more than 10%." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Weekly + Month-end |
-
-</details>
-
-<details>
 <summary>Resources with highest cost increase</summary>
 
 | | |
@@ -232,19 +219,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 | **Time Saved** | High |
 | **Mode** | Hybrid |
 | **Frequency** | Daily + alert >30% WoW |
-
-</details>
-
-<details>
-<summary>Azure Advisor cost recommendations</summary>
-
-| | |
-|---|---|
-| **Description** | Collects and prioritizes Advisor cost recommendations, showing estimated monthly savings and implementation effort. |
-| **Sample Prompt** | "Retrieve all Azure Advisor cost recommendations across all subscriptions. Sort by estimated monthly savings descending. For each, show the resource, recommendation, savings estimate, and whether it can be auto-remediated." |
-| **Time Saved** | Medium |
-| **Mode** | Scheduled |
-| **Frequency** | Weekly |
 
 </details>
 
@@ -262,19 +236,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 </details>
 
 <details>
-<summary>VM SKU right-sizing opportunities</summary>
-
-| | |
-|---|---|
-| **Description** | Analyzes VM utilization metrics to recommend smaller SKUs that meet workload requirements at lower cost. |
-| **Sample Prompt** | "For all running VMs across subscriptions, pull average and P95 CPU and memory utilization for the last 14 days. Identify VMs where P95 CPU < 40% and P95 memory < 60%. Recommend a smaller SKU for each and estimate monthly savings." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Weekly |
-
-</details>
-
-<details>
 <summary>Disk tier-down opportunities</summary>
 
 | | |
@@ -284,19 +245,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 | **Time Saved** | Medium |
 | **Mode** | Scheduled |
 | **Frequency** | Bi-weekly |
-
-</details>
-
-<details>
-<summary>Unused Elastic Pools / overprovisioned SQL DTUs</summary>
-
-| | |
-|---|---|
-| **Description** | Identifies SQL Elastic Pools with low utilization or single databases that have overprovisioned DTU/vCore. |
-| **Sample Prompt** | "Find all SQL Elastic Pools with average eDTU utilization < 20% over 14 days, or pools containing only 1 database. Also find standalone SQL databases with average DTU < 10% of provisioned. Recommend right-sized tier and show savings." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Weekly |
 
 </details>
 
@@ -323,32 +271,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 | **Time Saved** | High |
 | **Mode** | Scheduled |
 | **Frequency** | Weekly |
-
-</details>
-
-<details>
-<summary>Savings Plan / RI opportunities</summary>
-
-| | |
-|---|---|
-| **Description** | Analyzes steady-state resource usage to identify where Reserved Instances or Savings Plans would reduce costs. |
-| **Sample Prompt** | "Analyze compute, database, and App Service usage for the last 30 days. Identify resources with consistent utilization above 70% that would benefit from a 1-year or 3-year Reserved Instance or Savings Plan. Show estimated monthly savings for each." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Bi-weekly |
-
-</details>
-
-<details>
-<summary>Reserved Instance expiration tracking</summary>
-
-| | |
-|---|---|
-| **Description** | Monitors RI expiration dates to prevent coverage gaps and ensure timely renewal decisions. |
-| **Sample Prompt** | "List all active Reserved Instances and Savings Plans across all subscriptions. Show name, resource type, expiration date, current utilization percentage, and days until expiry. Alert on any expiring within 90 days." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Daily |
 
 </details>
 
@@ -445,19 +367,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 |---|---|
 | **Description** | Detects new resources provisioned in the last 24 hours, catching shadow IT and unauthorized deployments early. |
 | **Sample Prompt** | "List all resources created in the last 24 hours across all subscriptions. Show: resource name, type, resource group, subscription, who created it (from Activity Log), and whether it was created via ARM template/pipeline or manual portal action. Flag resources not matching naming conventions." |
-| **Time Saved** | Medium |
-| **Mode** | Scheduled |
-| **Frequency** | Daily |
-
-</details>
-
-<details>
-<summary>Full machine inventory (VM + Arc)</summary>
-
-| | |
-|---|---|
-| **Description** | Maintains a complete inventory of all compute resources including Azure VMs, Arc-enabled servers, and VMSS instances. |
-| **Sample Prompt** | "List all compute resources: Azure VMs, VMSS instances, and Arc-enabled servers across all subscriptions. For each, show: name, OS, SKU/size, power state, region, agent status, patch level (last update date), and monitoring agent (AMA/MMA/none). Summary counts by OS, region, and status." |
 | **Time Saved** | Medium |
 | **Mode** | Scheduled |
 | **Frequency** | Daily |
@@ -612,19 +521,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 </details>
 
 <details>
-<summary>Network flow evaluation (new rule needed?)</summary>
-
-| | |
-|---|---|
-| **Description** | Evaluates current effective network security rules to determine if a new rule is needed for a specific traffic flow. |
-| **Sample Prompt** | "Evaluate whether traffic from source '{source_ip/subnet}' to destination '{dest_ip/subnet}' on port {port}/{protocol} is currently allowed. Check NSG effective rules, Azure Firewall rules, and route tables in the path. Recommend the specific rule and placement if not allowed." |
-| **Time Saved** | High |
-| **Mode** | On-demand |
-| **Frequency** | During change request |
-
-</details>
-
-<details>
 <summary>Azure Firewall rule generation</summary>
 
 | | |
@@ -660,19 +556,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 | **Time Saved** | Medium |
 | **Mode** | On-demand |
 | **Frequency** | During connectivity issues |
-
-</details>
-
-<details>
-<summary>Connectivity troubleshooting (VM unreachable)</summary>
-
-| | |
-|---|---|
-| **Description** | Performs end-to-end connectivity diagnosis when a VM becomes unreachable, checking all network layers. |
-| **Sample Prompt** | "VM '{vm_name}' is unreachable. Run connectivity diagnosis: (1) check VM status and boot diagnostics, (2) verify NSG inbound rules for required port, (3) check route table for next hop, (4) verify NIC status, (5) check for IP forwarding issues, (6) verify DNS resolution. Provide step-by-step findings and fix recommendations." |
-| **Time Saved** | High |
-| **Mode** | Event-driven |
-| **Frequency** | On availability alert |
 
 </details>
 
@@ -742,19 +625,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 </details>
 
 <details>
-<summary>Network Watcher flow logs gap analysis</summary>
-
-| | |
-|---|---|
-| **Description** | Ensures NSG flow logs are enabled for all NSGs to maintain network traffic visibility. |
-| **Sample Prompt** | "List all Network Security Groups across subscriptions. Check which have NSG Flow Logs enabled (v2 preferred). Show NSG name, associated subnet/NIC, flow log status, retention days, and traffic analytics status. Flag NSGs without flow logs enabled." |
-| **Time Saved** | Medium |
-| **Mode** | Scheduled |
-| **Frequency** | Weekly |
-
-</details>
-
-<details>
 <summary>DNS zone record hygiene</summary>
 
 | | |
@@ -791,19 +661,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 |---|---|
 | **Description** | Monitors certificate expiration in Key Vault and triggers renewal workflows before expiry causes outages. |
 | **Sample Prompt** | "Check all certificates in Key Vault accounts across subscriptions. For each: show subject, issuer, expiration date, auto-renewal status, and days remaining. For certificates expiring in < 30 days without auto-renewal: trigger renewal workflow or alert the certificate owner. Show certificates that failed auto-renewal attempts." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Daily |
-
-</details>
-
-<details>
-<summary>Patch compliance reporting</summary>
-
-| | |
-|---|---|
-| **Description** | Reports on OS patch status across all VMs, identifying machines missing critical security updates. |
-| **Sample Prompt** | "Check patch compliance for all VMs and Arc machines: (1) VMs with missing critical/security patches, (2) days since last successful patch assessment, (3) machines with failed update deployments, (4) machines not enrolled in Update Management. Show machine name, OS, missing patch count, last assessment date, and risk level." |
 | **Time Saved** | High |
 | **Mode** | Scheduled |
 | **Frequency** | Daily |
@@ -850,19 +707,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 | **Time Saved** | Medium |
 | **Mode** | On-demand |
 | **Frequency** | During troubleshooting |
-
-</details>
-
-<details>
-<summary>Log retention policy audit</summary>
-
-| | |
-|---|---|
-| **Description** | Ensures log retention periods align with compliance requirements and cost optimization goals. |
-| **Sample Prompt** | "For each Log Analytics workspace, show the retention period configured per table. Flag: (1) tables with default 30-day retention that contain security or audit data (should be 90+ days), (2) tables with > 365 day retention that are non-compliance (potential cost savings with archive tier)." |
-| **Time Saved** | Medium |
-| **Mode** | Scheduled |
-| **Frequency** | Monthly |
 
 </details>
 
@@ -945,19 +789,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 </details>
 
 <details>
-<summary>SLI/SLO tracking</summary>
-
-| | |
-|---|---|
-| **Description** | Calculates Service Level Indicators against defined targets to track reliability commitments per workload. |
-| **Sample Prompt** | "For workloads tagged 'Tier=Critical', calculate the following SLIs for the last 7 days: (1) Availability = successful requests / total requests, (2) Latency P95 and P99, (3) Error rate. Compare against SLO targets (99.9% availability, P95 < 500ms, error rate < 0.1%). Show burn rate." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Daily |
-
-</details>
-
-<details>
 <summary>Alert rules best-practice audit</summary>
 
 | | |
@@ -977,19 +808,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 |---|---|
 | **Description** | Identifies noisy, low-value alerts that contribute to alert fatigue and reduce team responsiveness. |
 | **Sample Prompt** | "Analyze all alert rules that fired in the last 30 days. Identify: (1) alerts that fired > 50 times, (2) alerts that auto-resolved within 5 minutes > 80% of the time, (3) alerts where no action was taken (no comments, no state change). Recommend suppression, threshold adjustment, or consolidation." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Weekly |
-
-</details>
-
-<details>
-<summary>Metric alert coverage gap detection</summary>
-
-| | |
-|---|---|
-| **Description** | Identifies critical resources that have no alert rules, leaving potential outages undetected. |
-| **Sample Prompt** | "For all resources tagged 'Tier=Critical' or in resource groups containing 'prod', check if they have at least one alert rule for availability/health. List resources with zero alert rules. Recommend standard alert rules based on resource type best practices." |
 | **Time Saved** | High |
 | **Mode** | Scheduled |
 | **Frequency** | Weekly |
@@ -1101,19 +919,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 </details>
 
 <details>
-<summary>Unauthorized changes outside change window</summary>
-
-| | |
-|---|---|
-| **Description** | Detects write operations performed outside approved change windows, flagging potential unauthorized modifications. |
-| **Sample Prompt** | "Query Activity Log for all write/delete operations that occurred between 22:00 and 06:00 or on weekends in the last 24 hours across production subscriptions. Exclude pre-approved automation service principals. Show caller, operation, resource, and timestamp." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Daily |
-
-</details>
-
-<details>
 <summary>Logic Apps code/definition inspection</summary>
 
 | | |
@@ -1136,19 +941,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 | **Time Saved** | Medium |
 | **Mode** | On-demand |
 | **Frequency** | After auto-resolve fails |
-
-</details>
-
-<details>
-<summary>MTTR tracking and analysis</summary>
-
-| | |
-|---|---|
-| **Description** | Tracks Mean Time to Resolve across incidents to identify improvement areas and measure SRE effectiveness. |
-| **Sample Prompt** | "Analyze all incidents/alerts from the last 30 days. Calculate: (1) MTTR by severity level, (2) MTTR trend over last 3 months, (3) longest-duration incidents with root cause, (4) incidents that exceeded SLO-based response time. Identify top 3 areas where MTTR could be reduced with automation." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Weekly |
 
 </details>
 
@@ -1287,19 +1079,6 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 </details>
 
 <details>
-<summary>Regulatory compliance dashboard</summary>
-
-| | |
-|---|---|
-| **Description** | Tracks compliance posture against regulatory frameworks using Defender for Cloud's regulatory compliance assessments. |
-| **Sample Prompt** | "Pull Defender for Cloud regulatory compliance assessment for standards: {standards_list e.g., CIS, NIST, PCI-DSS}. Show per-standard: total controls, passing %, failing controls with details, and trend vs last assessment. List the top 10 failing controls by number of impacted resources." |
-| **Time Saved** | High |
-| **Mode** | Scheduled |
-| **Frequency** | Weekly |
-
-</details>
-
-<details>
 <summary>Automated compliance remediation tasks</summary>
 
 | | |
@@ -1352,18 +1131,5 @@ The scenarios are classified by execution mode (Scheduled, On-demand, Event-driv
 | **Time Saved** | High |
 | **Mode** | On-demand |
 | **Frequency** | During IaC adoption |
-
-</details>
-
-<details>
-<summary>Tag auto-inheritance from Resource Group</summary>
-
-| | |
-|---|---|
-| **Description** | Enforces tag consistency by detecting child resources that don't inherit their parent RG's tags and applies them. |
-| **Sample Prompt** | "For each resource group with tags 'CostCenter', 'Environment', 'Owner', and 'Application': find child resources missing any of these tags. Generate a remediation script to copy missing tags from parent RG to child resources. Exclude resources where tag value intentionally differs (requires tag 'TagOverride=true')." |
-| **Time Saved** | Medium |
-| **Mode** | Scheduled |
-| **Frequency** | Daily |
 
 </details>
